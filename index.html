@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vandrolya — Build Smarter, Scale Faster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --amber:#E8A23D; --teal:#3FD4C2;
+    --bg:#070A14; --bg2:#0B1020; --surface:#121A2E;
+    --fg:#F7F6F2; --muted:rgba(247,246,242,.62); --border:rgba(255,255,255,.10);
+    --display:"Space Grotesk",sans-serif; --body:"Inter",sans-serif; --mono:"JetBrains Mono",monospace;
+  }
+  html.light{ --bg:#F7F6F2; --bg2:#ffffff; --surface:#ffffff; --fg:#0B1020; --muted:rgba(11,16,32,.62); --border:rgba(0,0,0,.10); }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.6;transition:background .3s,color .3s}
+  a{color:inherit;text-decoration:none}
+  [data-scroll]{cursor:pointer}
+  ::selection{background:var(--amber);color:#070A14}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:3px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .font-display{font-family:var(--display)}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--teal)}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-gradient{animation:none!important}}
+
+  /* nav with section tabs */
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-in{height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-family:var(--display);font-weight:700;font-size:18px;display:flex;align-items:center;gap:9px;flex:none}
+  .brand i{width:13px;height:13px;border-radius:3px;background:var(--amber);display:inline-block}
+  .brand-mark{width:26px;height:26px;flex:none;display:block}
+  .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{font-size:13.5px;color:var(--muted);padding:8px 13px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
+  .tabs a:hover{color:var(--fg);background:color-mix(in srgb,var(--fg) 6%,transparent)}
+  .tabs a.active{color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,transparent)}
+  .toggle{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--fg);cursor:pointer;font-size:15px;flex:none}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;color:#F7F6F2}
+  .hero-gradient{background:linear-gradient(120deg,#070A14,#121A2E 40%,#1a2540 70%,#0B1020);background-size:220% 220%;animation:drift 18s ease-in-out infinite}
+  @keyframes drift{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+  .hero .glow1{position:absolute;inset:0;opacity:.16;background:radial-gradient(circle at 20% 30%,var(--teal) 0,transparent 40%),radial-gradient(circle at 80% 60%,var(--amber) 0,transparent 38%)}
+  .hero-in{position:relative;padding:118px 0 140px}
+  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,6.4vw,76px);line-height:1.04;letter-spacing:-.02em;max-width:13ch;margin:22px 0}
+  .hero h1 .am{color:var(--amber)}
+  .hero p.lead{font-size:clamp(16px,1.7vw,20px);color:rgba(247,246,242,.78);max-width:38ch;margin-bottom:34px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{font-size:14px;font-weight:500;padding:11px 20px;border-radius:999px;cursor:pointer;display:inline-block;transition:transform .15s,filter .2s,border-color .2s,color .2s;border:none}
+  .btn-amber{background:var(--amber);color:#070A14}
+  .btn-amber:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.2);color:#fff}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+
+  section.block{padding:96px 0;scroll-margin-top:70px}
+  h2.h{font-family:var(--display);font-weight:600;font-size:clamp(27px,3.6vw,42px);letter-spacing:-.018em;line-height:1.1}
+  .lead-muted{color:var(--muted);margin-top:12px;max-width:52ch}
+  .ink{background:var(--bg2);--fg:#F7F6F2;--muted:rgba(247,246,242,.62);--border:rgba(255,255,255,.12)} html.light .ink{background:#0B1020;color:#F7F6F2}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:46px;align-items:start;margin-top:30px}
+  .about p{color:var(--muted);font-size:17px;margin-top:16px}
+  .facts{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+  .fact{background:var(--bg);padding:20px 22px}
+  .fact b{font-family:var(--display);font-size:22px;color:var(--amber)}
+  .fact span{display:block;font-size:13px;color:var(--muted);font-family:var(--mono);letter-spacing:.05em;margin-top:2px}
+
+  /* domains (regions) */
+  .regions{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;margin-top:42px}
+  .rtabs{display:flex;flex-direction:column;gap:10px}
+  .rtab{text-align:left;padding:18px;border-radius:16px;border:1px solid var(--border);background:none;color:var(--fg);cursor:pointer;font:inherit;transition:all .2s;display:flex;align-items:center;gap:12px}
+  .rtab .flag{font-size:22px}
+  .rtab .lbl{font-family:var(--display);font-weight:500;font-size:17px}
+  .rtab[aria-selected="true"]{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,transparent);transform:translateX(5px)}
+  .rpanel{padding:32px;border-radius:22px;background:#0B1020;color:#F7F6F2;min-height:300px}
+  .rpanel .meta{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+  .rpanel h3{font-family:var(--display);font-size:clamp(22px,2.8vw,30px);font-weight:600;margin-top:14px;line-height:1.25}
+  .rpanel .blurb{color:rgba(247,246,242,.72);margin-top:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{font-size:12px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1)}
+  .rstat{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+  .rstat b{font-family:var(--display);font-size:28px;color:var(--amber)}
+  .rstat span{color:rgba(247,246,242,.5);font-size:14px;margin-left:8px}
+
+  /* values */
+  .values{margin-top:50px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+  .value{background:var(--bg);padding:28px;transition:background .25s}
+  .value:hover{background:color-mix(in srgb,var(--amber) 7%,var(--bg))}
+  .value .ic{color:var(--amber);font-size:24px}
+  .value h3{font-family:var(--display);font-weight:500;font-size:18px;margin:14px 0 7px}
+  .value p{font-size:14px;color:var(--muted)}
+
+  /* applications */
+  .modules{margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .mod{display:flex;gap:18px;padding:22px;border-radius:18px;border:1px solid rgba(255,255,255,.12);transition:border-color .2s}
+  .mod:hover{border-color:color-mix(in srgb,var(--amber) 40%,transparent)}
+  .mod .n{font-family:var(--display);color:var(--amber);font-size:19px}
+  .mod h3{font-family:var(--display);font-weight:500;font-size:18px}
+  .mod p{font-size:13.5px;color:rgba(247,246,242,.6);margin-top:5px}
+
+  /* reviews */
+  .metrics{margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .metric{padding:24px;border-radius:18px;border:1px solid var(--border)}
+  .metric .reg{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+  .metric .big{font-family:var(--display);font-weight:700;font-size:36px;color:var(--amber);margin-top:12px}
+  .metric .ml{font-size:13px;color:var(--muted)}
+  .quotes{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .quote{padding:30px;border-radius:18px;border:1px solid var(--border)}
+  .quote p{font-family:var(--display);font-size:19px;line-height:1.4}
+  .quote footer{font-size:13.5px;color:var(--muted);margin-top:14px}
+  .partners{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;opacity:.7;margin-top:46px}
+  .partners span{font-family:var(--display);font-weight:600;font-size:18px;color:var(--muted)}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;margin-top:30px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .field input,.field textarea{width:100%;background:color-mix(in srgb,var(--fg) 4%,transparent);border:1px solid var(--border);border-radius:8px;padding:12px 13px;color:var(--fg);font-family:var(--body);font-size:15px;transition:border-color .2s}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--amber)}
+  .field textarea{resize:vertical;min-height:110px}
+  .cmsg{font-family:var(--mono);font-size:13px;color:var(--amber);min-height:18px;margin-top:4px}
+  .field .req{color:#E8A23D;margin-left:2px}
+  .field .opt{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
+  .cinfo .row{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--border)}
+  .cinfo dt{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .cinfo dd{font-size:15px;text-align:right}
+
+  /* footer */
+  footer.ft{background:#070A14;color:rgba(247,246,242,.7);padding:54px 0 26px}
+  .ftgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:34px}
+  footer.ft h4{font-family:var(--display);color:#F7F6F2;font-size:14px;margin-bottom:12px}
+  footer.ft a{transition:color .2s} footer.ft a:hover{color:var(--amber)}
+  footer.ft ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px}
+  .ftbottom{margin-top:42px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(247,246,242,.4)}
+
+  @media(max-width:860px){
+    .brand span.full{display:none}
+    .about-grid,.regions,.modules,.quotes,.metrics,.contact-grid,.ftgrid{grid-template-columns:1fr}
+    .values{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" data-scroll="top" aria-label="Vandrolya home">
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="vg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8A23D"/><stop offset="1" stop-color="#3FD4C2"/></linearGradient></defs>
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#3FD4C2" stroke-width="5"/>
+        <path d="M30,34 L50,72 L70,34" fill="none" stroke="url(#vg1)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg><span class="full">Vandrolya</span></a>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a data-scroll="about">About Us</a>
+      <a data-scroll="domains">Our Domains</a>
+      <a data-scroll="values">Our Values</a>
+      <a data-scroll="applications">Our Applications</a>
+      <a data-scroll="reviews">Clients Review</a>
+      <a data-scroll="contact">Contact Us</a>
+    </nav>
+    <button class="toggle" id="themeBtn" aria-label="Toggle theme">☾</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero hero-gradient">
+    <div class="glow1"></div>
+    <div class="wrap hero-in">
+      <p class="eyebrow reveal">Build Smarter, Scale Faster</p>
+      <h1 class="reveal">We are developing smart solutions that <span class="am">forms the future</span></h1>
+      <p class="lead reveal">Smart solutions that achieve the business development in many sectors</p>
+      <div class="hero-cta reveal">
+        <a data-scroll="about" class="btn btn-amber">Learn about us</a>
+        <a data-scroll="contact" class="btn btn-ghost">Contact us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section class="block about" id="about"><div class="wrap">
+    <p class="eyebrow reveal">About us</p>
+    <div class="about-grid">
+      <div>
+        <h2 class="h reveal">Who we are.</h2>
+        <p class="reveal">Vandrolya is a software house that is specialized in develop software and intelligent solution to help the startup companies to penetrate the markets in many regions in Egypt, EU and Gulf Area.</p>
+        <p class="reveal">Vandrolya also provides business development services for their clients to maximize their revenues and expand in many domains and many markets.</p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><b>2025</b><span>Founded</span></div>
+        <div class="fact"><b>Cairo, Egypt</b><span>Headquarters</span></div>
+        <div class="fact"><b>EU · EG · MENA</b><span>Regions served</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- OUR DOMAINS (regions) -->
+  <section class="block ink" id="domains"><div class="wrap" style="color:#F7F6F2">
+    <p class="eyebrow reveal">Our domains</p>
+    <h2 class="h reveal" style="color:#F7F6F2;margin-top:10px;max-width:24ch">Penetration, Success, Development, Expansion</h2>
+    <div class="regions reveal">
+      <div class="rtabs" id="rtabs" role="tablist" aria-label="Regions"></div>
+      <div class="rpanel" id="rpanel" aria-live="polite"></div>
+    </div>
+  </div></section>
+
+  <!-- OUR VALUES -->
+  <section class="block" id="values"><div class="wrap">
+    <p class="eyebrow reveal">Our values</p>
+    <h2 class="h reveal" style="margin-top:10px;max-width:18ch">The principles behind how we build.</h2>
+    <div class="values">
+      <div class="value reveal"><div class="ic">◈</div><h3>Region-first</h3><p>Every market is first-class. Localization is native to the core, never bolted on.</p></div>
+      <div class="value reveal"><div class="ic">◇</div><h3>Trust &amp; transparency</h3><p>Clear pricing, honest data, and security customers and partners can rely on.</p></div>
+      <div class="value reveal"><div class="ic">◆</div><h3>Engineering excellence</h3><p>Fast, edge-delivered, API-first software built to be debuggable and scalable.</p></div>
+      <div class="value reveal"><div class="ic">◉</div><h3>Compliance by default</h3><p>VAT, e-invoicing, and data residency handled natively across jurisdictions.</p></div>
+    </div>
+  </div></section>
+
+  <!-- OUR APPLICATIONS -->
+  <section class="block ink" id="applications"><div class="wrap" style="color:#F7F6F2">
+    <p class="eyebrow reveal">Our applications</p>
+    <h2 class="h reveal" style="color:#F7F6F2;margin-top:10px;max-width:18ch">A modular system. Turn on only what you need.</h2>
+    <div class="modules">
+      <div class="mod reveal"><span class="n">01</span><div><h3>InTime</h3><p>Business management and booking system for many business for many domains.</p></div></div>
+      <div class="mod reveal"><span class="n">02</span><div><h3>Singing in</h3><p>HR system that allows various HR services for the companies and the employees.</p></div></div>
+      <div class="mod reveal"><span class="n">03</span><div><h3>Sketch-up</h3><p>Interactive mobile application game that is full of fun for Millennials and Z generations.</p></div></div>
+    </div>
+  </div></section>
+
+  <!-- CLIENTS REVIEW -->
+  <section class="block" id="reviews"><div class="wrap">
+    <p class="eyebrow reveal">Clients review</p>
+    <h2 class="h reveal" style="margin-top:10px">What our clients say.</h2>
+    <div class="quotes">
+      <blockquote class="quote reveal"><p>&ldquo;Vandrolya is a company that developed my idea from row idea to full business idea and converted it from just idea to full successful product.&rdquo;</p><footer>— InTime CEO</footer></blockquote>
+      <blockquote class="quote reveal"><p>&ldquo;I was working together with Vandrolya during all business phases from the feasibility study, design, development, testing and deployment.&rdquo;</p><footer>— Sketch-up CEO</footer></blockquote>
+    </div>
+  </div></section>
+
+  <!-- CONTACT US -->
+  <section class="block ink" id="contact"><div class="wrap" style="color:#F7F6F2">
+    <p class="eyebrow reveal">Contact us</p>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h2 class="h" style="color:#F7F6F2">Let's talk.</h2>
+        <p class="lead-muted" style="color:rgba(247,246,242,.7)">Tell us what you're building and which markets you want to reach. We'll get back to you within two business days.</p>
+      </div>
+      <div class="reveal">
+        <div class="field"><label for="cTitle">Title <span class="req">*</span></label><input id="cTitle" type="text" placeholder="What's this about?"></div>
+        <div class="field"><label for="cEmail">Email <span class="opt">(optional)</span></label><input id="cEmail" type="email" placeholder="you@company.com"></div>
+        <div class="field"><label for="cPhone">Mobile phone <span class="req">*</span></label><input id="cPhone" type="tel" inputmode="tel" placeholder="+20 ..."></div>
+        <div class="field"><label for="cDesc">Description <span class="req">*</span></label><textarea id="cDesc" placeholder="Tell us a bit more..."></textarea></div>
+        <button class="btn btn-amber" id="csend" style="width:100%">Send message</button>
+        <div class="cmsg" id="cmsg" role="status" aria-live="polite"></div>
+        <p class="mono" style="font-size:11px;color:var(--muted);margin-top:8px"><span style="color:#E8A23D">*</span> required</p>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div class="ftgrid">
+    <div>
+      <div class="brand" style="color:#F7F6F2">
+        <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><linearGradient id="vg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8A23D"/><stop offset="1" stop-color="#3FD4C2"/></linearGradient></defs>
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#3FD4C2" stroke-width="5"/>
+          <path d="M30,34 L50,72 L70,34" fill="none" stroke="url(#vg2)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>Vandrolya</div>
+      <p style="font-size:14px;margin-top:12px;max-width:32ch">Build Smarter, Scale Faster.</p>
+    </div>
+    <div><h4>Sections</h4><ul>
+      <li><a data-scroll="about">About Us</a></li><li><a data-scroll="domains">Our Domains</a></li>
+      <li><a data-scroll="values">Our Values</a></li><li><a data-scroll="applications">Our Applications</a></li>
+      <li><a data-scroll="reviews">Clients Review</a></li><li><a data-scroll="contact">Contact Us</a></li>
+    </ul></div>
+    <div><h4>Social Media</h4><ul>
+      <li><a data-scroll="">Facebook</a></li><li><a data-scroll="">LinkedIn</a></li><li><a data-scroll="">Instagram</a></li>
+    </ul></div>
+  </div>
+  <div class="ftbottom">© <span id="yr"></span> Vandrolya LLC. All rights reserved.</div>
+</div></footer>
+
+<script>
+  const REGIONS = [
+    {key:'nutrition',label:'Nutrition',flag:'🥗',currency:'Health Tech',headline:'Smart nutrition platforms that turn diet plans into daily habits.',blurb:'Meal planning, calorie and macro tracking, coach–client dashboards, and progress analytics — on web and mobile.',markets:['Meal planning','Macro tracking','Coach dashboard','Progress analytics'],stat:{v:'Web + App',l:'Cross-platform delivery'}},
+    {key:'coaching',label:'Life Coaching',flag:'🧭',currency:'Wellness',headline:'Coaching tools that keep clients engaged between sessions.',blurb:'Booking, session notes, goal tracking, reminders, and secure messaging for coaches and their clients.',markets:['Scheduling','Goal tracking','Reminders','Secure chat'],stat:{v:'24/7',l:'Client engagement'}},
+    {key:'education',label:'Education',flag:'🎓',currency:'EdTech',headline:'Learning platforms that scale from a classroom to a country.',blurb:'Courses, quizzes, live classes, student progress, and payments — built for schools, tutors, and academies.',markets:['Courses & LMS','Quizzes','Live classes','Payments'],stat:{v:'Any scale',l:'Students supported'}},
+    {key:'driving',label:'Driving Schools',flag:'🚗',currency:'Booking',headline:'End-to-end systems for driving schools and their students.',blurb:'Lesson scheduling, instructor management, student progress, exam prep, and online payments in one place.',markets:['Lesson booking','Instructor management','Exam prep','Online payments'],stat:{v:'All-in-one',l:'School operations'}},
+    {key:'hr',label:'HR Systems',flag:'👥',currency:'Enterprise',headline:'HR platforms that handle people operations end to end.',blurb:'Employee records, attendance, payroll, leave, recruitment, and analytics — tailored to your workflows.',markets:['Attendance','Payroll','Recruitment','Analytics'],stat:{v:'End-to-end',l:'People operations'}}
+  ];
+  let activeRegion = 'nutrition';
+  const tabsEl = document.getElementById('rtabs');
+  const panelEl = document.getElementById('rpanel');
+  function renderTabs(){
+    tabsEl.innerHTML = REGIONS.map(r=>`<button class="rtab" role="tab" aria-selected="${r.key===activeRegion}" data-k="${r.key}"><span class="flag">${r.flag}</span><span class="lbl">${r.label}</span></button>`).join('');
+    tabsEl.querySelectorAll('.rtab').forEach(b=>b.addEventListener('click',()=>{activeRegion=b.dataset.k;renderTabs();renderPanel();}));
+  }
+  function renderPanel(){
+    const r = REGIONS.find(x=>x.key===activeRegion);
+    panelEl.innerHTML = `<div class="meta">${r.flag} ${r.label} · ${r.currency}</div><h3>${r.headline}</h3><p class="blurb">${r.blurb}</p><div class="chips">${r.markets.map(m=>`<span class="chip">${m}</span>`).join('')}</div><div class="rstat"><b>${r.stat.v}</b><span>${r.stat.l}</span></div>`;
+  }
+
+  // contact form (no backend) — Title*, Email (optional), Mobile phone*, Description*
+  document.getElementById('csend').addEventListener('click',()=>{
+    const title=document.getElementById('cTitle').value.trim();
+    const email=document.getElementById('cEmail').value.trim();
+    const phone=document.getElementById('cPhone').value.trim();
+    const desc=document.getElementById('cDesc').value.trim();
+    const m=document.getElementById('cmsg');
+    const missing=[];
+    if(!title) missing.push('Title');
+    if(!phone) missing.push('Mobile phone');
+    if(!desc) missing.push('Description');
+    if(missing.length){m.style.color='#FF5C49';m.textContent='> Required: '+missing.join(', ');return;}
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.style.color='#FF5C49';m.textContent='> Enter a valid email, or leave it blank.';return;}
+    if(!/^[+\d][\d\s().-]{6,}$/.test(phone)){m.style.color='#FF5C49';m.textContent='> Enter a valid mobile number.';return;}
+    m.style.color='var(--amber)';m.textContent='> Message received. We\u2019ll reply within two business days.';
+    ['cTitle','cEmail','cPhone','cDesc'].forEach(id=>document.getElementById(id).value='');
+  });
+
+  // theme toggle
+  const tbtn=document.getElementById('themeBtn');
+  function setIcon(){tbtn.textContent=document.documentElement.classList.contains('dark')?'☾':'☀';}
+  tbtn.addEventListener('click',()=>{const h=document.documentElement;if(h.classList.contains('dark')){h.classList.remove('dark');h.classList.add('light');}else{h.classList.remove('light');h.classList.add('dark');}setIcon();});
+
+  // active tab on scroll
+  const tabLinks=[...document.querySelectorAll('#tabs [data-scroll]')];
+  const ids=tabLinks.map(a=>a.getAttribute('data-scroll'));
+  const spy=new IntersectionObserver((es)=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;tabLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('data-scroll')===id));}});},{rootMargin:'-40% 0px -55% 0px'});
+  ids.forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el);});
+
+  // in-page navigation: scroll via JS using data-scroll (no href = no sandbox link dialog)
+  document.querySelectorAll('[data-scroll]').forEach(function(el){
+    el.setAttribute('tabindex','0'); el.setAttribute('role','link');
+    function go(){var id=el.getAttribute('data-scroll');var t=id&&document.getElementById(id);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}
+    el.addEventListener('click',function(e){e.preventDefault();go();});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+
+  // scroll reveal
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}
+  else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  renderTabs();renderPanel();setIcon();
+</script>
+</body>
+</html>
